@@ -471,6 +471,85 @@ bin/llama-server \
  
  #https://huggingface.co/abenzerps/K2-Horizon-MoVA-36B-A4B-GGUF
  
+ elif [ "$1" = "NeoHorse-1-4B-Q8_0" ]; then
+
+bin/llama-server \
+    -m NeoHorse-1-4B-Q8_0.gguf \
+    --flash-attn on \
+    -c 32768 \
+    --jinja \
+    -t 5 \
+    -b 2048 \
+    -ub 1024 \
+    --cache-type-k q8_0 \
+    --cache-type-v q8_0 \
+    --n-gpu-layers 99 \
+    --fit on \
+    --fit-target 150 \
+    --port 5001 \
+    --host 0.0.0.0
+    
+    #https://huggingface.co/mradermacher/NeoHorse-1-9B-GGUF/tree/main
+ 
+ 
+ elif [ "$1" = "MiniCPM5-2B-Q4_K_M" ]; then
+
+bin/llama-server \
+    -m MiniCPM5-2B-Q4_K_M.gguf \
+    --flash-attn on \
+    -c 32768 \
+    --jinja \
+    -t 5 \
+    -b 2048 \
+    -ub 1024 \
+    --cache-type-k q8_0 \
+    --cache-type-v q8_0 \
+    --n-gpu-layers 99 \
+    --fit on \
+    --fit-target 150 \
+    --port 5001 \
+    --host 0.0.0.0
+ 
+ elif [ "$1" = "qwen2.5-coder-3b-instruct-q4_k_m" ]; then
+
+bin/llama-server \
+    -m qwen2.5-coder-3b-instruct-q4_k_m.gguf \
+    --flash-attn on \
+    -c 32768 \
+    --jinja \
+    -t 5 \
+    -b 2048 \
+    -ub 1024 \
+    --cache-type-k q8_0 \
+    --cache-type-v q8_0 \
+    --n-gpu-layers 99 \
+    --fit on \
+    --fit-target 150 \
+    --port 5001 \
+    --host 0.0.0.0
+ 
+ elif [ "$1" = "Qwen4-35B-A3B-Uncensored-AD-IQ3" ]; then
+
+#  --n-cpu-moe 12 \
+
+ 
+ bin/llama-server \
+  -m qwen4/Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00001-of-00002.gguf \
+  -ngl 99 -c 65536 -fa on \
+  --cache-type-k q4_0 \
+  --cache-type-v q4_0 \
+  --moe-cache-mib 8192 \
+  -cmoe \
+   --host 127.0.0.1 \
+  --temp 1.0 \
+  --top-k 40 \
+  --top-p 0.95 \
+  --min-p 0.05 \
+  --port 5001
+  
+  # \
+  #--fit on --fit-target 1024 
+
 else
     echo "No match for $1"   
 fi
